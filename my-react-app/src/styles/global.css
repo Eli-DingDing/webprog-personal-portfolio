@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-gradient: radial-gradient(circle at top right, #260909 0%, #0d0d10 45%, #070709 100%);
+  --hero-gradient: linear-gradient(135deg, rgba(35, 10, 10, 0.92) 0%, rgba(14, 14, 18, 0.96) 60%, rgba(28, 8, 8, 0.92) 100%);
+  --surface-bg: rgba(18, 18, 22, 0.88);
+  --surface-elevated: #17171c;
+  --text-primary: #f4f4f6;
+  --text-secondary: #b4b4be;
+  --border-color: rgba(158, 11, 11, 0.35);
+  --accent-main: #9e0b0b;
+  --accent-glow: #ff3b3b;
+  --btn-text: #ffffff;
+  --pill-bg: rgba(158, 11, 11, 0.18);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  --font-heading: 'Cinzel Decorative', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-gradient: radial-gradient(circle at top right, #f5e4c3 0%, #fcf8f0 48%, #f2e6cf 100%);
+  --hero-gradient: linear-gradient(135deg, rgba(255, 252, 245, 0.95) 0%, rgba(246, 234, 210, 0.95) 60%, rgba(255, 249, 238, 0.95) 100%);
+  --surface-bg: rgba(255, 253, 249, 0.9);
+  --surface-elevated: #ffffff;
+  --text-primary: #1a1714;
+  --text-secondary: #4d463d;
+  --border-color: rgba(184, 134, 11, 0.4);
+  --accent-main: #8b0000;
+  --accent-glow: #b8860b;
+  --btn-text: #1a1714;
+  --pill-bg: rgba(184, 134, 11, 0.14);
+  --card-shadow: 0 10px 28px rgba(85, 65, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+}
+
+body {
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: 1.5px;
+}
+
+.app-wrapper {
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  flex: 1;
+}
+
+/* Mobile-First Responsive Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Aesthetic Gradient Hero */
+.hero-box {
+  background: var(--hero-gradient);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-main);
+  border-radius: 10px;
+  padding: 3.75rem 2rem;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* Skill & Tech Pills */
+.tech-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Interactive Buttons */
+button,
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: transparent;
+  border: 1.5px solid var(--accent-main);
+  color: var(--btn-text);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover,
+.btn-link:hover {
+  background: linear-gradient(135deg, var(--accent-main), var(--accent-glow));
+  border-color: var(--accent-glow);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(158, 11, 11, 0.35);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-main), #6b0606);
+  color: #ffffff;
+}
+
+/* Card Styling */
+.grimoire-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-main);
+  border-radius: 8px;
+  padding: 1.65rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.grimoire-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-glow);
+  box-shadow: 0 14px 30px rgba(158, 11, 11, 0.22);
+}
+
+/* Form Controls */
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border-radius: 6px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-glow);
+  box-shadow: 0 0 0 3px rgba(158, 11, 11, 0.18);
+}
