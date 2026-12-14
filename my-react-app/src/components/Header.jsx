@@ -14,7 +14,7 @@ const Header = () => {
         <Link to="/projects" className={styles.navLink}>Projects</Link>
         <Link to="/contact" className={styles.navLink}>Contact</Link>
         <button onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
-          {state.darkMode ? '🌑 Obsidian' : '🩸 Crimson'}
+          {state.darkMode ? '🌅 Golden Dawn' : '🩸 Crimson'}
         </button>
       </nav>
     </header>
