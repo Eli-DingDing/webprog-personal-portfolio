@@ -138,7 +138,7 @@ const PortfolioContent = () => {
 export default function App() {
   return (
     <ThemeProvider>
-      <Router>
+      <Router basename="/webprog-personal-portfolio">
         <PortfolioContent />
       </Router>
     </ThemeProvider>
